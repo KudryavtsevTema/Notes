@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>My Journal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="sidebar">
+      <h2>📅 Dates</h2>
+      <div id="notes-pane"></div>
+    </div>
+
+    <div class="main">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h1 id="user-display">Welcome!</h1>
+        <button onclick="logout()" style="background: #ff4444; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer;">Выйти</button>
+      </div>
+
+      <div class="search-section">
+        <input type="text" id="search-query" placeholder="Поиск по заметкам..." />
+        <button onclick="searchNotes()">🔍 Найти</button>
+        <div id="search-results"></div>
+      </div>
+
+      <div class="note-section">
+        <h2 id="note-title">Select a date</h2>
+        <textarea id="note-editor" placeholder="Write your note here..."></textarea>
+        <p id="save-status" style="color: green;"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
