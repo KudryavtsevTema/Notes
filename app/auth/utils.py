@@ -3,12 +3,14 @@ import time
 from fastapi import HTTPException
 from jose import JWTError, jwt
 from config import SECRET_KEY, ALGORITHM, ACCESS_TOKEN_EXPIRE_SECOND, REFRESH_TOKEN_EXPIRE_SECOND
+import bcrypt
+
 
 def hash_password(password):
-    return hashlib.sha256(password.encode()).hexdigest()
+    return bcrypt.hashpw(password, bcrypt.gensalt())
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
-    return hash_password(plain_password) == hashed_password
+    return bcrypt.checkpw(plain_password, hashed_password)
 
 def create_access_token(data: dict, expire_delta: int = ACCESS_TOKEN_EXPIRE_SECOND):
     to_encode = data.copy()

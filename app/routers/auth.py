@@ -17,7 +17,7 @@ def create_user(user_data: User, db: Session = Depends(get_db)):
         return HTTPException(status_code=400, detail="User already exists")
     return {"username": user.username}
 
-@router.post("/login")
+@router.post("/login")  
 def login(response:Response, form_data:  OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
     user = users.authenticate_user(db, form_data.username, form_data.password)
     if not user:
